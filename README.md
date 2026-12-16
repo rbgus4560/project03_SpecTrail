@@ -130,7 +130,7 @@ flowchart LR
 
 ## 7. 설치 및 실행
 
-- [실행 가이드](docs/run-guide.md)
+- [실행 가이드 · 환경 설정, 수동 실행, 예약 수집](docs/run-guide.md)
 - [Python 의존성](requirements.txt)
 
 ## 8. 관련 문서
