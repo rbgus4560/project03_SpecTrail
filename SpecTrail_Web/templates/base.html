@@ -1,0 +1,32 @@
+{#
+1. 목적
+   SpecTrail 공통 HTML 골격 제공
+
+2. 입력
+   하위 화면의 제목·본문·스크립트
+
+3. 주요 기능
+   페이지 제목, 공통 스타일, 본문 영역 연결
+#}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}SpecTrail{% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+    {% block body %}{% endblock %}
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

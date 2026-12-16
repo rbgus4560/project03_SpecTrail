@@ -24,12 +24,13 @@
 
 ### 1-3. 기술 스택
 
-| Category | Technologies |
-| --- | --- |
-| Languages | Python 3.10 · HTML · CSS · JavaScript |
-| Data Collection | Requests · BeautifulSoup4 · lxml · Selenium |
-| Web | Flask · Jinja · SVG |
-| Database | PostgreSQL · psycopg |
+| 영역 | 기술 | 용도 |
+| --- | --- | --- |
+| 데이터 수집 | Python 3.10 · Requests · BeautifulSoup4 · lxml · Selenium | 컴퓨존 HTML과 다나와 브라우저 화면에서 부품 규격과 가격 수집 |
+| 정규화·상품 식별 | Python | 판매처별 상품명과 규격 표기를 통일하고 기존 상품과 대조 |
+| DB 저장·조회 | PostgreSQL · psycopg | 기준 상품, 부품 규격, 판매 정보, 수집 시점별 가격 이력 저장 및 조회 |
+| 웹 조회 | Flask · Jinja · HTML · CSS · JavaScript · SVG | 규격 필터, 상품 상세, 판매처별 가격과 일별 가격 차트 제공 |
+| 수집 자동화 | Windows 작업 스케줄러 · PowerShell | 예약 시간에 수집 실행 스크립트를 호출하고 실행 로그와 종료 코드 기록 |
 
 ### 1-4. 실행 환경 및 지원 범위
 
@@ -40,7 +41,7 @@
 
 ### 2-1. 시스템 아키텍처
 
-![PC 부품 수집·정제·가격 조회 구성](docs/images/system-architecture.png)
+![PC 부품 수집·정제·가격 조회 구성](docs/04_시스템_구성도/01_시스템_구성도.png)
 
 - **수집기** · 컴퓨존·다나와의 상품 목록과 상세 정보를 수집
 - **정제·저장** · 판매처별 규격을 통일하고 상품과 판매처 가격을 PostgreSQL에 저장
@@ -58,11 +59,61 @@ flowchart LR
 
 ### 2-3. 상품 수집 및 가격 기록 흐름
 
-1. 판매처에서 상품명·규격·가격 수집
-2. 부품 종류별 규격을 정규화하고 해당 상품 식별
-3. 판매처 가격과 수집 이력을 저장하고 상세 페이지에서 비교
+1. 컴퓨존·다나와에서 상품명, 부품 규격, 판매점, 가격을 수집합니다.
+2. 상품명과 규격을 정규화해 기준 상품과 부품군별 규격을 저장합니다. RAM은 기존 상품과 매칭되면 해당 `product_id`를 재사용합니다.
+3. 기준 상품에 판매 정보를 연결하고, 반환된 `offer_id`로 이번 수집 가격을 이력에 추가합니다.
 
-### 2-4. 시스템 화면
+정기 수집은 Windows 작업 스케줄러가 [PowerShell 스크립트](Run_SpecTrail_Crawl.ps1)를 호출하고, 스크립트가 Python 수집기를 실행하는 방식입니다. 설정 항목은 [예약 수집 설정](docs/run-guide.md#예약-수집-설정)에서 확인할 수 있습니다.
+
+### 2-4. 데이터베이스 구조
+
+**기준 상품 → 판매 정보 → 가격 이력** 순으로 연결합니다. 하나의 부품을 여러 판매점에서 찾을 수 있고, 하나의 판매 정보에는 수집 시점별 가격이 쌓입니다.
+
+```mermaid
+erDiagram
+    direction LR
+    product ||..o{ product_offer : "product_id"
+    product_offer ||..o{ price_history : "offer_id"
+
+    product["product · 기준 상품"] {
+        int product_id PK
+        int category_id FK
+        int brand_id FK
+        string normalized_name
+    }
+    product_offer["product_offer · 판매 정보"] {
+        int offer_id PK
+        int product_id FK
+        int seller_id FK
+        int retailer_id FK
+        string source_product_id
+    }
+    price_history["price_history · 가격 이력"] {
+        int offer_id FK
+        int price
+        datetime collected_at
+    }
+```
+
+> ERD는 저장·조회 코드의 키 사용을 바탕으로 재구성했습니다. 전체 생성 DDL이 없어 실제 제약 선언, 컬럼 타입, 가격 이력의 PK는 확인 범위에서 제외했습니다.
+
+<details>
+<summary>복합 키와 저장 규칙 보기</summary>
+
+| 테이블 | 삽입·갱신 기준 |
+| --- | --- |
+| `product` | `(category_id, brand_id, normalized_name)`이 같으면 기존 기준 상품을 갱신합니다. |
+| `product_offer` | `(seller_id, retailer_id, source_product_id)`가 같으면 판매 정보를 갱신합니다. `seller_id`는 수집 사이트, `retailer_id`는 실제 판매점을 가리킵니다. |
+
+- **부품 규격** · 부품군별 규격을 `product_id` 기준으로 삽입하거나 갱신합니다.
+- **판매 정보** · 다나와는 같은 상품·사이트의 기존 판매 정보를 비활성화한 뒤 이번에 수집한 유효 판매 정보를 활성화합니다. 컴퓨존은 상품별 판매 정보 한 건을 반영합니다.
+- **가격 이력** · 판매 정보가 갱신되어도 관측 가격은 `offer_id`에 연결된 새 행으로 추가합니다. 상품·규격·판매 정보·가격은 한 트랜잭션에서 저장하며 오류가 나면 롤백합니다.
+
+[공통 저장 코드](SpecTrail_Crawler/db/base_repository.py) · [규격 저장 코드](SpecTrail_Crawler/db/spec_repository.py) · [키를 사용하는 RAM 정리 SQL](sql/reset_compuzone_ram_before_recrawl.sql)
+
+</details>
+
+### 2-5. 시스템 화면
 
 ![GPU 규격 필터와 판매처별 가격, 최근 가격 변동 차트.](assets/readme/overview.png)
 
@@ -75,10 +126,10 @@ flowchart LR
 - 부품군에 따라 브랜드와 세부 규격으로 목록 필터링
 - 상품명을 입력해 원하는 부품 검색
 
-### 3-2. 판매처 가격 및 이력 비교
+### 3-2. 판매처 가격 비교 및 이력 조회
 
-- 상품 상세에서 판매처별 가격 확인
-- 일별 가격 변동을 차트로 조회
+- **현재 가격 비교** · 상품 상세에서 활성 판매처별 최근 수집 가격과 수집 시각을 비교하고, 현재 최저가를 확인합니다.
+- **가격 이력 조회** · 최근 1주일간 수집된 날짜별 최저가를 차트로 확인합니다.
 
 ### 3-3. 기본 호환성 조회
 
@@ -121,12 +172,25 @@ flowchart LR
 
 ```text
 .
-├─ src/                  # 판매처 수집·정규화·저장
-├─ web/                  # Flask 조회 화면
-├─ sql/                  # DB 유지보수 SQL
-├─ docs/                 # 설계·변경·검증 기록
-└─ run_daily_crawl.ps1   # 수집 실행 보조 스크립트
+├─ SpecTrail_Crawler/
+│  ├─ main.py              # 수집 실행 진입점
+│  ├─ crawlers/
+│  │  ├─ danawa/           # 다나와 상품 수집
+│  │  └─ compuzone/        # 컴퓨존 상품 수집
+│  ├─ normalizers/
+│  │  ├─ product_normalizer.py  # 상품명·사양 정규화
+│  │  └─ product_matcher.py     # 판매처 간 동일 상품 매칭
+│  └─ db/                 # 상품·가격 저장과 조회
+├─ SpecTrail_Web/
+│  ├─ app.py              # Flask 앱과 조회 라우트
+│  ├─ templates/          # 상품 목록·상세 페이지 HTML
+│  └─ static/             # 화면 CSS·JavaScript
+├─ sql/                   # DB 유지보수 SQL
+├─ docs/                  # 설계·변경·검증 기록
+└─ Run_SpecTrail_Crawl.ps1    # 수집 실행 보조 스크립트
 ```
+
+[수집기](SpecTrail_Crawler/README.md) · [조회 웹](SpecTrail_Web/README.md) · [DB 유지보수 SQL](sql/README.md)
 
 ## 7. 설치 및 실행
 
@@ -135,7 +199,7 @@ flowchart LR
 
 ## 8. 관련 문서
 
-- [프로젝트 상세 분석](docs/project-summary.md)
-- [설계 결정](docs/decisions.md)
-- [문제 해결 기록](docs/troubleshooting.md)
-- [검증 범위](docs/validation.md)
+- [프로젝트 상세 분석](docs/01_프로젝트_구조와_핵심기능.md)
+- [설계 결정](docs/05_개발과_변경_기록/02_구조와_설계의_근거.md)
+- [문제 해결 기록](docs/03_오류_원인과_해결.md)
+- [검증 범위](docs/06_실행과_검증_기록/02_폴더와_브랜드_변경_검증.md)
