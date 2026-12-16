@@ -1,54 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" role="img" aria-labelledby="title desc">
-  <title id="title">SpecTrail 테이블 구조와 연결 관계</title>
-  <desc id="desc">기준 상품에서 판매 정보와 가격 이력으로 연결되며, 분류, 브랜드, 부품 규격, 모델, 판매점, 수집 로그의 관계를 함께 표시합니다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 745" role="img" aria-labelledby="title desc">
+  <title id="title">SpecTrail 전체 테이블과 주요 관계</title>
+  <desc id="desc">테이블 15개를 상품 기본 정보, 부품별 상세 규격, 제품 모델, 판매 정보와 가격 이력, 수집 실행 관리로 묶은 관계도입니다.</desc>
   <defs>
-    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#2563eb"/></marker>
+    <marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#205ac9"/></marker>
+    <marker id="violet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#7946a4"/></marker>
+    <marker id="orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#a75212"/></marker>
+    <style>
+      text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill:#162741 }
+      .group { font-size:19px; font-weight:700 }
+      .table { font:700 16px Consolas, monospace; fill:#173c72 }
+      .desc { font-size:15px }
+      .key { font:14px Consolas, monospace; paint-order:stroke; stroke:#f8faff; stroke-width:5; stroke-linejoin:round }
+    </style>
   </defs>
-  <rect x="0" y="0" width="900" height="550" rx="18" fill="#f3f6fb"/>
-  <g font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" fill="#17243a">
-    <text x="24" y="38" font-size="23" font-weight="bold">상품과 가격 이력의 연결</text>
-    <g fill="#fff" stroke="#93b5f9" stroke-width="1.5">
-      <rect x="24" y="59" width="220" height="114" rx="11"/>
-      <rect x="340" y="59" width="220" height="114" rx="11"/>
-      <rect x="656" y="59" width="220" height="114" rx="11"/>
+  <rect width="1100" height="745" rx="16" fill="#f8faff"/>
+  <text x="24" y="37" font-size="25" font-weight="bold">SpecTrail 전체 테이블과 주요 관계</text>
+    <g>
+      <rect x="24" y="88" width="290" height="284" rx="13" fill="#eef3f9" stroke="#cad6e5"/>
+      <text x="40" y="116" class="group">상품 기본 정보</text>
+      <rect x="40" y="132" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="52" y="154" class="table">PRODUCT</text>
+      <text x="52" y="175" class="desc">기준 상품 · product_id</text>
+      <rect x="40" y="202" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="52" y="224" class="table">CATEGORY</text>
+      <text x="52" y="245" class="desc">부품 분류 · category_id</text>
+      <rect x="40" y="272" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="52" y="294" class="table">BRAND</text>
+      <text x="52" y="315" class="desc">상품 브랜드 · brand_id</text>
     </g>
-    <g font-size="19" font-weight="bold">
-      <text x="42" y="90">기준 상품</text><text x="358" y="90">판매 정보</text><text x="674" y="90">가격 이력</text>
+    <g>
+      <rect x="405" y="88" width="290" height="416" rx="13" fill="#eef3f9" stroke="#cad6e5"/>
+      <text x="421" y="116" class="group">부품별 상세 규격</text>
+      <rect x="421" y="132" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="433" y="154" class="table">CPU_SPEC</text>
+      <text x="433" y="175" class="desc">CPU 사양</text>
+      <rect x="421" y="202" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="433" y="224" class="table">GPU_SPEC</text>
+      <text x="433" y="245" class="desc">GPU 사양</text>
+      <rect x="421" y="272" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="433" y="294" class="table">RAM_SPEC</text>
+      <text x="433" y="315" class="desc">RAM 사양</text>
+      <rect x="421" y="342" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="433" y="364" class="table">SSD_SPEC</text>
+      <text x="433" y="385" class="desc">SSD 사양</text>
+      <rect x="421" y="412" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="433" y="434" class="table">MOTHERBOARD_SPEC</text>
+      <text x="433" y="455" class="desc">메인보드 사양</text>
     </g>
-    <g font-size="15" font-family="Consolas,monospace" fill="#1746a2">
-      <text x="42" y="117">product</text><text x="358" y="117">product_offer</text><text x="674" y="117">price_history</text>
-      <text x="42" y="145">PK  product_id</text><text x="358" y="145">PK  offer_id</text><text x="674" y="145">FK  offer_id</text>
+    <g>
+      <rect x="24" y="429" width="290" height="216" rx="13" fill="#eef3f9" stroke="#cad6e5"/>
+      <text x="40" y="457" class="group">CPU·GPU 모델</text>
+      <rect x="40" y="473" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="52" y="495" class="table">CPU_MODEL</text>
+      <text x="52" y="516" class="desc">CPU 모델 · cpu_model_id</text>
+      <rect x="40" y="543" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="52" y="565" class="table">GPU_MODEL</text>
+      <text x="52" y="586" class="desc">GPU 모델 · gpu_model_id</text>
     </g>
-    <g stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)">
-      <path d="M245 118H333"/><path d="M561 118H649"/>
+    <g>
+      <rect x="786" y="88" width="290" height="350" rx="13" fill="#eef3f9" stroke="#cad6e5"/>
+      <text x="802" y="116" class="group">판매 정보와 가격 이력</text>
+      <rect x="802" y="132" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="814" y="154" class="table">SELLER</text>
+      <text x="814" y="175" class="desc">수집 사이트 · seller_id</text>
+      <rect x="802" y="202" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="814" y="224" class="table">RETAILER</text>
+      <text x="814" y="245" class="desc">실제 판매점 · retailer_id</text>
+      <rect x="802" y="272" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="814" y="294" class="table">PRODUCT_OFFER</text>
+      <text x="814" y="315" class="desc">판매 정보 · offer_id</text>
+      <rect x="802" y="342" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="814" y="364" class="table">PRICE_HISTORY</text>
+      <text x="814" y="385" class="desc">관측 가격 · collected_at</text>
     </g>
-    <g fill="#1746a2" text-anchor="middle" font-family="Consolas,monospace" font-size="13">
-      <text x="292" y="105">product_id</text><text x="608" y="105">offer_id</text>
-      <text x="292" y="142">1 : N</text><text x="608" y="142">1 : N</text>
+    <g>
+      <rect x="786" y="488" width="290" height="143" rx="13" fill="#eef3f9" stroke="#cad6e5"/>
+      <text x="802" y="516" class="group">수집 실행 관리</text>
+      <rect x="802" y="532" width="258" height="55" rx="7" fill="white" stroke="#bfccdf"/>
+      <text x="814" y="554" class="table">CRAWL_LOG</text>
+      <text x="814" y="575" class="desc">실행 상태·수집 건수</text>
     </g>
-    <text x="24" y="217" font-size="21" font-weight="bold">관련 테이블과 참조 키</text>
-    <g fill="#fff" stroke="#cdd8e8">
-      <rect x="24" y="235" width="414" height="133" rx="11"/>
-      <rect x="462" y="235" width="414" height="133" rx="11"/>
-      <rect x="24" y="386" width="414" height="140" rx="11"/>
-      <rect x="462" y="386" width="414" height="140" rx="11"/>
-    </g>
-    <g font-weight="bold" font-size="17">
-      <text x="42" y="263">기준 상품의 분류·브랜드</text><text x="480" y="263">판매 정보의 수집 사이트·판매점</text>
-      <text x="42" y="415">부품별 규격과 CPU·GPU 모델</text><text x="480" y="415">수집 실행 로그</text>
-    </g>
-    <g font-family="Consolas,'Malgun Gothic',monospace" font-size="14" fill="#334661">
-      <text x="42" y="292">product.category_id → category</text>
-      <text x="42" y="316">product.brand_id → brand</text>
-      <text x="480" y="292">product_offer.seller_id → seller</text>
-      <text x="480" y="316">product_offer.retailer_id → retailer</text>
-      <text x="42" y="441">cpu_spec / gpu_spec / ram_spec / ssd_spec</text>
-      <text x="42" y="462">motherboard_spec → product (product_id)</text>
-      <text x="42" y="483">cpu_spec → cpu_model · gpu_spec → gpu_model</text>
-      <text x="42" y="504">cpu_model / gpu_model → brand (vendor_brand_id)</text>
-      <text x="480" y="444">crawl_log.seller_id → seller</text>
-      <text x="480" y="468">crawl_log.category_id → category</text>
-      <text x="480" y="492">실행별 상태·수집 건수 기록</text>
-    </g>
+  <g fill="none" stroke-width="2">
+    <path d="M298 150 H329 V64 H746 V299 H801" stroke="#205ac9" marker-end="url(#blue)"/>
+    <path d="M298 165 H399" stroke="#205ac9" marker-end="url(#blue)"/>
+    <path d="M862 327 V341" stroke="#205ac9" marker-end="url(#blue)"/>
+    <path d="M40 169 H32 V227 H39 M32 227 V297 H39" stroke="#7946a4" marker-end="url(#violet)"/>
+    <path d="M421 159 H392 V498 H299" stroke="#a75212" marker-end="url(#orange)"/>
+    <path d="M421 229 H373 V568 H299" stroke="#a75212" marker-end="url(#orange)"/>
+  </g>
+  <g class="key">
+    <text x="511" y="59">product_id</text>
+    <text x="312" y="187">product_id</text>
+    <text x="875" y="340">offer_id</text>
+    <text x="314" y="487">cpu_model_id</text>
+    <text x="314" y="557">gpu_model_id</text>
+  </g>
+  <rect x="24" y="664" width="1052" height="61" rx="9" fill="#e5edf9"/>
+  <g font-size="15">
+    <text x="40" y="687">추가 참조 키</text>
+    <text x="159" y="687">PRODUCT → CATEGORY·BRAND (category_id, brand_id)　 ·　 PRODUCT_OFFER → SELLER·RETAILER (seller_id, retailer_id)</text>
+    <text x="159" y="710">CRAWL_LOG → SELLER·CATEGORY (seller_id, category_id)　 ·　 CPU_MODEL·GPU_MODEL → BRAND (vendor_brand_id)</text>
   </g>
 </svg>
