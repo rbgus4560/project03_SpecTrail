@@ -26,8 +26,7 @@
 
 | 영역 | 기술 | 용도 |
 | --- | --- | --- |
-| 데이터 수집 | Requests · BeautifulSoup4 · lxml | 컴퓨존 HTML에서 상품 목록·상세 수집 |
-| 데이터 수집 | Selenium · Chrome | 다나와에서 상품 규격·판매점별 가격 수집 |
+| 데이터 수집 | Requests · BeautifulSoup4 · lxml · Selenium | 컴퓨존 HTML 파싱, 다나와 브라우저 수집 |
 | 데이터 정제 | Python 3.10 | 상품명·부품 규격 정규화, 동일 상품 식별 |
 | DB·저장소 | PostgreSQL · psycopg | 상품·규격·판매 정보·가격 이력 저장 및 조회 |
 | 백엔드 | Flask | 검색 요청과 필터 조건 처리, 상품 상세 데이터 조회 |
