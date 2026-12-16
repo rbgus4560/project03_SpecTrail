@@ -71,27 +71,7 @@ flowchart LR
 
 **기준 상품 → 판매 정보 → 가격 이력**이 가격 비교의 중심입니다. 기준 상품에는 분류·브랜드와 부품별 상세 규격이 연결되고, 판매 정보에는 수집 사이트와 실제 판매점이 연결됩니다. 수집 실행 기록은 수집 사이트와 부품 분류를 기준으로 관리합니다.
 
-```mermaid
-erDiagram
-    direction LR
-    product ||..o{ product_offer : product_id
-    product_offer ||..o{ price_history : offer_id
-    category ||..o{ product : category_id
-    brand ||..o{ product : brand_id
-    product ||..o| cpu_spec : product_id
-    product ||..o| gpu_spec : product_id
-    product ||..o| ram_spec : product_id
-    product ||..o| ssd_spec : product_id
-    product ||..o| motherboard_spec : product_id
-    cpu_model ||..o{ cpu_spec : cpu_model_id
-    gpu_model ||..o{ gpu_spec : gpu_model_id
-    brand ||..o{ cpu_model : vendor_brand_id
-    brand ||..o{ gpu_model : vendor_brand_id
-    seller ||..o{ product_offer : seller_id
-    retailer ||..o{ product_offer : retailer_id
-    seller ||..o{ crawl_log : seller_id
-    category ||..o{ crawl_log : category_id
-```
+![SpecTrail 관계도. 기준 상품에서 판매 정보와 가격 이력으로 연결됩니다.](assets/readme/database-relationships.svg)
 
 > ERD는 저장·조회 코드의 키 사용을 바탕으로 재구성했습니다. 전체 생성 DDL이 없어 실제 제약 선언, 컬럼 타입, 가격 이력의 PK는 확인 범위에서 제외했습니다.
 
