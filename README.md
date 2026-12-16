@@ -26,13 +26,14 @@
 
 | 영역 | 기술 | 용도 |
 | --- | --- | --- |
-| HTML 수집 | Requests · BeautifulSoup4 · lxml | 컴퓨존 목록·상세 수집 |
-| 브라우저 수집 | Selenium · Chrome | 다나와 규격·가격 수집 |
-| 데이터 정제 | Python 3.10 | 규격 정규화·상품 매칭 |
-| DB | PostgreSQL · psycopg | 상품·가격 이력 저장 |
-| 웹 조회 | Flask · Jinja | 상품 검색·상세 조회 |
-| 화면·차트 | HTML · CSS · JavaScript · SVG | 규격 필터·가격 차트 |
-| 자동화 | Windows 작업 스케줄러 · PowerShell | 예약 수집·로그 기록 |
+| 데이터 수집 | Requests · BeautifulSoup4 · lxml | 컴퓨존 HTML에서 상품 목록·상세 수집 |
+| 데이터 수집 | Selenium · Chrome | 다나와에서 상품 규격·판매점별 가격 수집 |
+| 데이터 정제 | Python 3.10 | 상품명·부품 규격 정규화, 동일 상품 식별 |
+| DB·저장소 | PostgreSQL · psycopg | 상품·규격·판매 정보·가격 이력 저장 및 조회 |
+| 백엔드 | Flask | 검색 요청과 필터 조건 처리, 상품 상세 데이터 조회 |
+| 프런트엔드 | Jinja · HTML · CSS · JavaScript · SVG | 검색·상세 화면, 규격 필터, 가격 변동 차트 |
+| 자동화 | Windows 작업 스케줄러 · PowerShell | 예약 수집 실행, 출력·종료 코드 기록 |
+| 개발 도구 | Conda · Git · GitHub | Python 실행 환경 관리, 버전 관리 및 코드 공유 |
 
 ### 1-4. 실행 환경 및 지원 범위
 
